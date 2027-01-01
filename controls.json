@@ -1,0 +1,105 @@
+{
+  "cpu_only": true,
+  "source": "2d1d634fd464e987ab41fbe4ce073468192d064b",
+  "base": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "original_sha": [
+    "0c582781d7e8429372c582dc3c9b570ade2c2ce1fd616f9f9c4d383ebf5c492d",
+    "ec602f82410da14fe71bb8b7ff984446a4f0742f17fac4c665b7803bf44834fb"
+  ],
+  "current_sha": [
+    "429e2885eeab8e74097e985c419ac5a49718865eb2a2d1910938d8305908ff56",
+    "27f5597df77bb7df1d48e0b16db1cc088050a451925025d6876145de6ea33575"
+  ],
+  "cases": {
+    "original_9": {
+      "rows": 9,
+      "columns": 20,
+      "blocks": 18,
+      "count": 46080,
+      "digest": "49b3a4d3e403473179bdd01f5a46e409299c0b659767b0f8dfdea319ee5ee968",
+      "base_digest": "4e45d5b6ed5d852e786a60ef0b2fd1ccc03c4f1ed97cf32020dc2867fa1c3f41",
+      "different_from_base": {
+        "words": 24035,
+        "rows": 8
+      },
+      "controls": {
+        "first_only": {
+          "words": 0,
+          "rows": 0
+        },
+        "drop_lane_1": {
+          "words": 5097,
+          "rows": 1
+        },
+        "drop_last_quarter": {
+          "words": 25488,
+          "rows": 5
+        },
+        "flat_sum": {
+          "words": 0,
+          "rows": 0
+        }
+      }
+    },
+    "paired_64": {
+      "rows": 64,
+      "columns": 512,
+      "blocks": 256,
+      "count": 327680,
+      "digest": "8e1aabbcb5317d2c8f92e7551a29e75b0427a83fc285e4dcbd459c737002114d",
+      "base_digest": "2d46ae6ec906a00fe345554ccb8479cfa61b66c9008e9a18b4bc26b5ecc22251",
+      "different_from_base": {
+        "words": 288086,
+        "rows": 64
+      },
+      "controls": {
+        "first_only": {
+          "words": 326074,
+          "rows": 64
+        },
+        "drop_lane_1": {
+          "words": 0,
+          "rows": 0
+        },
+        "drop_last_quarter": {
+          "words": 322942,
+          "rows": 64
+        },
+        "flat_sum": {
+          "words": 0,
+          "rows": 0
+        }
+      }
+    },
+    "dense_3": {
+      "rows": 3,
+      "columns": 8192,
+      "blocks": 256,
+      "count": 240,
+      "digest": "5234a3ec687cc51028432773b69276b365611616e5ebf10fc0d7951d6aa681ba",
+      "base_digest": "e15e65736b87688e92f7dd5d450a59d152fe3f877494e1fd76bc701820c518e1",
+      "different_from_base": {
+        "words": 217,
+        "rows": 3
+      },
+      "controls": {
+        "first_only": {
+          "words": 240,
+          "rows": 3
+        },
+        "drop_lane_1": {
+          "words": 239,
+          "rows": 3
+        },
+        "drop_last_quarter": {
+          "words": 240,
+          "rows": 3
+        },
+        "flat_sum": {
+          "words": 0,
+          "rows": 0
+        }
+      }
+    }
+  }
+}

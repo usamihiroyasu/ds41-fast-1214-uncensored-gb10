@@ -1,0 +1,63 @@
+{
+  "revision": "2d1d634fd464e987ab41fbe4ce073468192d064b",
+  "bounded_library_sha256": "f617512d778ad9f888b332e69acf298043821b7208cf6f339195477c344e3686",
+  "architecture": "GB10",
+  "topology": "4 hosts, 1 GPU per host, direct ring, TP4",
+  "baseline": "TensorFold 1.0.2",
+  "candidate": "ds41-fast 0.22.1 + Sparknet 0.8.0, bounded VMM",
+  "baseline_then_candidate": true,
+  "temperature": 0,
+  "max_tokens": 72,
+  "thinking": false,
+  "stream": false,
+  "concurrency": 1,
+  "steady_period_s": 15,
+  "paired_repetitions": 1,
+  "attempts": [
+    {
+      "stage": "original",
+      "outcome": "aborted before service readiness",
+      "observed_low_mib": 8131,
+      "reason": "available memory below 8192 MiB"
+    },
+    {
+      "stage": "revised settings",
+      "outcome": "aborted before service readiness",
+      "reason": "stale telemetry",
+      "prior_sampling_ms": [
+        2195.085,
+        1840.372,
+        2722.592,
+        2163.615
+      ]
+    },
+    {
+      "stage": "bounded VMM and separate sensor loops",
+      "outcome": "paired run complete",
+      "startup_s": 19.37466
+    },
+    {
+      "stage": "same bounded VMM, instrumented phases",
+      "outcome": "interval run complete",
+      "startup_s": 19.74538
+    }
+  ],
+  "settings": {
+    "max_model_len": 32768,
+    "kv_tokens": 131072,
+    "engram_cache_mib": 2048,
+    "min_free_mib": 12288,
+    "page_kinds": 0,
+    "slots": 1,
+    "kv_vmm": true,
+    "nvme_kv": false,
+    "spec_k": 5
+  },
+  "phase_order": [
+    "baseline stop",
+    "post-stop to candidate ready for measurement",
+    "measurement through completion",
+    "shutdown and return to baseline"
+  ],
+  "raw_clock_offset_bound_ms": null
+}

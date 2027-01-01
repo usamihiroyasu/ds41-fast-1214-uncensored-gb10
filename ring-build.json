@@ -1,0 +1,40 @@
+{
+  "scope": "offline build and host controls",
+  "tp4_executed": false,
+  "commits": {
+    "ds41": "9812e0dacb17baf688a02325749a48e6a8707e03",
+    "sparknet": "af9b91502e7208d1e9d18947d6cac061193f450e"
+  },
+  "version": "v0.22.1",
+  "sparknet": "v0.8.0",
+  "arch": "aarch64",
+  "gpu_target": "sm_121a",
+  "compiler": "g++ 14.2.0",
+  "cuda": "13.0.88",
+  "library_sha256": "0f8cbe8b7a9213aa0610639f60ded929a05739fe06138cdcb0806cf79995ec72",
+  "file_bytes": 40299872,
+  "needed": [
+    "libibverbs.so.1",
+    "libcuda.so.1",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6"
+  ],
+  "sass": [
+    "SASS",
+    "672 overlapped copies of 76 listed kernels (76 in the list), 0 early reads",
+    "761 copies of listed kernels without a wait, 2383 early loads whose address leads to no parameter",
+    "PASS SASS: no listed buffer is read before the wait (other kernels and buffers are not checked)"
+  ],
+  "host_suites": [
+    "sparknet_config",
+    "ring4_ag",
+    "ring4_paired_rs",
+    "ring4_opt",
+    "ring4_hardening",
+    "startup_agree",
+    "startup_sockets"
+  ],
+  "no_binaries": true
+}

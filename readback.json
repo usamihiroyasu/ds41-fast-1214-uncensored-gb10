@@ -1,0 +1,12 @@
+{
+  "scope": "replacement extents only",
+  "one_host": true,
+  "full_packs_assembled": false,
+  "physical_tp4_inference": false,
+  "logical_ranks": 4,
+  "source_revision": "2d1d634fd464e987ab41fbe4ce073468192d064b",
+  "readback_bytes": 5723430826,
+  "verified_extents": 496,
+  "requantized": false,
+  "method": "Sparse temporary files, one per logical rank. Stored bytes synced and read back at their projected offsets. Compare stored and decoded SHA-256 against a separate derivation. No durability test."
+}
