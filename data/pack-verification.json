@@ -1,0 +1,90 @@
+{
+  "revision": "2d1d634fd464e987ab41fbe4ce073468192d064b",
+  "scope": "Complete TP4 packs before inference. Header and table plus the 124 changed payloads per rank. Unchanged payloads are outside this check.",
+  "manifest": "tp4.json",
+  "note": "The base-to-target offset count is 91354 per rank. Rechecking the packed target against that same target requires zero further relocations.",
+  "ring_endpoint_format": [
+    "rank",
+    "port"
+  ],
+  "ring_links": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "ranks": [
+    {
+      "rank": 0,
+      "pack_bytes": 79924690944,
+      "header_table_sha256": "e746e93687296a4fa27a1053d99bdcbf970169883d256e2190fe6eb80df48427",
+      "checked_payloads": 124,
+      "delta_verified": true,
+      "mismatches": 0,
+      "entries_relocated_on_target_recheck": 0
+    },
+    {
+      "rank": 1,
+      "pack_bytes": 79924690944,
+      "header_table_sha256": "5d3235ffecc1909767254e34a7b8b37e2b1d6fda1e202864bab75774d0d84eff",
+      "checked_payloads": 124,
+      "delta_verified": true,
+      "mismatches": 0,
+      "entries_relocated_on_target_recheck": 0
+    },
+    {
+      "rank": 2,
+      "pack_bytes": 79924690944,
+      "header_table_sha256": "9ef48c934b3f5836418d02eb1149a77ffffdfcb2c6ba6167353b2e9d0722235b",
+      "checked_payloads": 124,
+      "delta_verified": true,
+      "mismatches": 0,
+      "entries_relocated_on_target_recheck": 0
+    },
+    {
+      "rank": 3,
+      "pack_bytes": 79924887552,
+      "header_table_sha256": "daa02560ce3e346622bfa6ba99d41651905832cd0321da3e5ed387d44eff9b3d",
+      "checked_payloads": 124,
+      "delta_verified": true,
+      "mismatches": 0,
+      "entries_relocated_on_target_recheck": 0
+    }
+  ]
+}

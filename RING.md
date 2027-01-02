@@ -28,6 +28,42 @@ Our change set contains 124 logical tensors spanning 40 checkpoint shards. We ev
 
 The target table digests in [tp4.json](tp4.json) are predictions computed from the reference tables and verified replacement bytes. On one host we also wrote the replacement regions at their calculated offsets in four anonymous sparse files, synchronized them, requested page-cache eviction and read them back. All 496 stored and decoded fingerprints matched the independent calculation. The [5,723,430,826 bytes read back](readback.json) cover only the replacements. Cache eviction is advisory. This test cannot establish durable storage or validate the untouched regions. The later TP4 runs used complete packs. This early extent check alone cannot verify them. Different packing orders and versions require their own manifest. Each layout row in the companion dataset describes a calculation, with `materialized=false`.
 
+### Compare predicted and observed tables
+
+[Four rank checks](data/pack-verification.json) records the header and table digests from the complete packs used for the experiment. The predictions are in [tp4.json](tp4.json). Run the following from the repository root to compare the published records offline.
+
+```python
+import json
+from pathlib import Path
+
+plan = json.loads(Path("tp4.json").read_text())
+observed = json.loads(Path("data/pack-verification.json").read_text())
+assert observed["revision"] == plan["revision"]
+assert [r["rank"] for r in observed["ranks"]] == list(range(4))
+for row in observed["ranks"]:
+    spec = plan["ranks"][row["rank"]]
+    assert row["header_table_sha256"] == spec["target"] != spec["base"]
+    assert row["checked_payloads"] == len(spec["changes"]) == 124
+    assert row["delta_verified"] and row["mismatches"] == 0
+    assert row["entries_relocated_on_target_recheck"] == 0
+print("4 matching tables, 496 changed payloads checked at pack time")
+```
+
+The 91,354 shifts describe conversion from the base layout. Zero shifts on recheck mean the completed target already has the predicted offsets. This snippet compares records. Use the checker above to read actual pack bytes.
+
+### Cable plan
+
+Each endpoint in `ring_links` is a pair of rank and physical port. With the rear panel facing you, port 0 is nearer the ordinary Ethernet jack and port 1 is farther out. These are bidirectional links. The order below describes walking the ring.
+
+| Rank | Port | Adjacent rank | Port |
+|---:|---:|---:|---:|
+| 0 | 0 | 1 | 1 |
+| 1 | 0 | 2 | 1 |
+| 2 | 0 | 3 | 1 |
+| 3 | 0 | 0 | 1 |
+
+See [NVIDIA’s physical port guide](https://build.nvidia.com/playbooks/connect-multiple-sparks/cable-devices) and the [pinned transport map instructions](https://github.com/knapcio/ds41-fast/blob/v0.22.1/docs/switchless-ring.md#cable-and-address-plan). Each physical cable exposes two device pairs. Counting the devices as separate cables would double the physical link count.
+
 ## 2. Rebuild the native ring library
 
 This section describes the unmodified reference build. The paired and interval trials used a different build. See the [allocator notes](allocator/README.md) and [experiment ledger](data/experiment.json) for the changes.
