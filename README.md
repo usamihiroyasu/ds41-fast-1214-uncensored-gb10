@@ -2,6 +2,27 @@
 
 [日本語](使い方.md) · [Download the measurements](https://huggingface.co/datasets/hiroyasuusami/ds41-fast-1214-uncensored-gb10) · [Method](RING.md) · [Allocator and tests](allocator/README.md)
 
+[![Four GB10 systems in a direct ring. Same file size, 91,354 offsets moved per rank.](https://usamilab.org/research-media/gb10-en.png)](https://usamilab.org/en/activity/ds41-fast-1214-gb10/)
+
+**A pack can have the expected byte count and still point to the wrong weights.** We ran [OpenUncensored’s DeepSeek V4.1 Flash 1214](https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored/tree/2d1d634fd464e987ab41fbe4ce073468192d064b) without requantization on a physical, four-node DGX Spark ring using ds41-fast 0.22.1 with bounded allocation and Sparknet 0.8.0. The engineering question was how to verify the derivative before trusting a successful launch.
+
+## Same file size, 91,354 shifted offsets per rank
+
+The upstream and derivative shard indexes were byte-identical. Repacking changed 124 logical tensors per rank. Four scale entries at layers 2, 3, 7 and 28 exceeded their previous 256-byte-aligned spans. Recomputing the dense layout moved 91,354 of 96,081 offsets per rank. The final data boundary advanced 1,280 bytes, all absorbed by the 64 KiB file alignment.
+
+| Check | How to reproduce it | What it establishes |
+|---|---|---|
+| One-byte counterexample | `python3 -B -m unittest test_packcheck.Pack.test_relocate -v` | Growing a 256-byte entry to 257 moves the next entry by 256 bytes. Both layouts still occupy 131,072 bytes. |
+| Your own pack | `python3 -B packcheck.py 0 /path/to/rank0.ds41` | Read-only check against the pinned manifest. Use the matching rank and file for each of 0–3. |
+| Replacement regions | [Readback record](readback.json) | On one host, 496 replacement regions in four sparse files matched independent stored and decoded digests across 5,723,430,826 bytes read. |
+| Physical TP4 | [Run ledger](data/experiment.json) and [telemetry](data/tp4-telemetry.jsonl) | Separate four-device runs with complete packs, including records of two earlier aborted starts. |
+
+**Reading the checker.** For a recognized base pack, expect `mismatches=124` and exit 1. For a matching derivative, require the pinned target table, `checked_payloads=124` and `delta_verified=true` on every rank. The moved-offset count describes the base-to-target calculation. A pack already in the target layout can report zero relocations. Verify full-file digests, the tokenizer and auxiliary data separately. [Layout and build guide](RING.md) · [Allocation changes](allocator/README.md) · [Interactive layout example](https://usamilab.org/en/activity/ds41-fast-1214-gb10/)
+
+## Same derivative, two engines
+
+On 1 January 2027 (JST), we timed each prompt once per engine. All nine answer strings matched across engines, including one error. We report agreement and correctness separately, following the measurement question behind [Dark Current](https://arxiv.org/abs/2606.15610v2). The separate interval trial followed on 2 January.
+
 **One paired run on four NVIDIA GB10 systems.** Both engines got 8 of 9 questions right. Across those nine requests, ds41-fast reduced the sum of response times by 21.97%. With the pauses between requests included, elapsed time fell by 4.93%.
 
 | Same nine prompts, one at a time | TensorFold 1.0.2 | ds41-fast 0.22.1 with bounded allocation |
@@ -113,6 +134,10 @@ The script rejects a different library, mismatched input bytes, non-finite value
 - One row is zero, four isolate single input columns and four combine columns from all four partitions. For partial sums a, b, c and d, the reference rounds a+b and c+d to FP32, rounds their sum to FP32, and converts to BF16 with ties to even.
 - The CPU digest was recorded before the GPU call. The device synchronized before comparison. Sentinel bytes beyond the active output stayed unchanged.
 - An actual four-device ring requires a [Sparknet-enabled build](https://github.com/knapcio/ds41-fast/blob/v0.22.1/docs/switchless-ring.md). The stock CUDA library used here lacks that transport.
+
+## Replicate on another ring
+
+A useful independent check would reverse the engine order on the pinned derivative, keep the same prompt bytes and compare per-request latency and grades. For long generations, report prefill, time to first token and steady decode separately. [Share a reproduction](https://github.com/usamihiroyasu/ds41-fast-1214-uncensored-gb10/issues) with the packer revision, transport, build options and sanitized aggregate counts. Please omit host identifiers, prompts from real users and private logs.
 
 ## Reuse
 
